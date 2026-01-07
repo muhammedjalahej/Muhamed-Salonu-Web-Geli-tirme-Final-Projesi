@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Randevu Al - MUHAMMED SALONU</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advanced.css">
+    <link rel="stylesheet" href="css/visual-enhancements.css">
+    <link rel="stylesheet" href="css/visual-polish.css">
+</head>
+<body>
+
+<nav>
+    <div class="container">
+        <a href="index.html" class="logo">MUHAMMED SALONU</a>
+        <ul>
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="hizmetlerimiz.html">Hizmetler</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="ekibimiz.html">Ekibimiz</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+            <li><a href="randevu.html" class="active">Randevu Al</a></li>
+            <li><a href="musteri-paneli.html">Müşteri Paneli</a></li>
+            <li><a href="yorumlar.html">Yorumlar</a></li>
+            <li class="nav-hours-indicator">
+                <div class="working-hours-indicator"></div>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<section class="booking-section fade-in">
+    <div class="container">
+        <h2 class="section-title">Randevu Al</h2>
+        
+        <div class="booking-container">
+            <!-- Booking Form -->
+            <div class="booking-form-wrapper">
+                <form id="booking-form" class="booking-form">
+                    <h3 style="color: #d4af37; margin-bottom: 1.5rem;">Randevu Bilgileri</h3>
+                    
+                    <!-- Customer Info -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-name">Ad Soyad *</label>
+                            <input type="text" id="booking-name" name="name" placeholder="Adınız Soyadınız" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-phone">Telefon *</label>
+                            <input type="tel" id="booking-phone" name="phone" placeholder="0500 000 00 00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="booking-email">E-posta</label>
+                            <input type="email" id="booking-email" name="email" placeholder="ornek@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-barber">Berber Seçin</label>
+                            <select id="booking-barber" name="barber">
+                                <option value="">Fark Etmez</option>
+                                <option value="muhammed">Muhammed</option>
+                                <option value="ali">Ali</option>
+                                <option value="mehmet">Mehmet</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Service Selection -->
+                    <div class="form-group">
+                        <label>Hizmet Seçin *</label>
+                        <div class="service-selection">
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="haircut" data-price="150">
+                                <span>Klasik Saç Kesimi (150 ₺)</span>
+                            </label>
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="shave" data-price="100">
+                                <span>Ustura Tıraşı (100 ₺)</span>
+                            </label>
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="beard" data-price="80">
+                                <span>Sakal Düzenleme (80 ₺)</span>
+                            </label>
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="hair-color" data-price="200">
+                                <span>Saç Boyama (200 ₺)</span>
+                            </label>
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="facial" data-price="250">
+                                <span>Yüz Bakımı (250 ₺)</span>
+                            </label>
+                            <label class="service-option">
+                                <input type="checkbox" name="services" value="vip" data-price="300">
+                                <span>VIP Paket (300 ₺)</span>
+                            </label>
+                        </div>
+                        <div class="service-total" style="margin-top: 1rem; padding: 1rem; background: #222; border-radius: 6px;">
+                            <strong style="color: #d4af37;">Toplam: <span id="service-total-price">0</span> ₺</strong>
+                        </div>
+                    </div>
+                    
+                    <!-- Date Selection -->
+                    <div class="form-group">
+                        <label for="booking-date">Tarih Seçin *</label>
+                        <input type="date" id="booking-date" name="date" required>
+                        <small style="color: #888; display: block; margin-top: 0.5rem;">Minimum 1 gün önceden randevu alınmalıdır</small>
+                    </div>
+                    
+                    <!-- Time Selection -->
+                    <div class="form-group">
+                        <label>Saat Seçin *</label>
+                        <div class="time-slots" id="time-slots">
+                            <!-- Time slots will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Notes -->
+                    <div class="form-group">
+                        <label for="booking-notes">Notlar (Opsiyonel)</label>
+                        <textarea id="booking-notes" name="notes" rows="3" placeholder="Özel istekleriniz veya notlarınız..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Randevu Onayla</button>
+                </form>
+            </div>
+            
+            <!-- Booking Summary / My Bookings -->
+            <div class="booking-sidebar">
+                <div class="booking-card">
+                    <h3 style="color: #d4af37; margin-bottom: 1rem;">Randevu Özeti</h3>
+                    <div id="booking-summary">
+                        <p style="color: #888;">Lütfen formu doldurun</p>
+                    </div>
+                </div>
+                
+                <div class="booking-card" style="margin-top: 2rem;">
+                    <h3 style="color: #d4af37; margin-bottom: 1rem;">Randevularım</h3>
+                    <button class="btn" style="width: 100%; margin-bottom: 1rem;" onclick="showMyBookings()">Randevularımı Görüntüle</button>
+                    <div id="my-bookings-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="booking-modal">
+    <div class="booking-modal-content">
+        <span class="booking-modal-close">&times;</span>
+        <div id="booking-modal-body"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 Muhammed Salonu. Tüm hakları saklıdır.</p>
+        <div class="social-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/128/733/733547.png" alt="Facebook"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/128/174/174855.png" alt="Instagram"></a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/128/733/733579.png" alt="Twitter"></a>
+            <a href="https://wa.me/905343253381" target="_blank" rel="noopener noreferrer"><img src="https://cdn-icons-png.flaticon.com/128/733/733585.png" alt="WhatsApp"></a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/yardimci.js"></script>
+<script src="js/main.js"></script>
+<script src="js/arayuz.js"></script>
+<script src="js/etkilesimli.js"></script>
+<script src="js/entegrasyonlar.js"></script>
+<script src="js/hizli-randevu.js"></script>
+<script src="js/kampanyalar.js"></script>
+<script src="js/musaitlik.js"></script>
+<script src="js/randevu.js"></script>
+<script src="js/ozellikler.js"></script>
+<script src="js/ekstra.js"></script>
+<script src="js/gorsel.js"></script>
+</body>
+</html>
+
